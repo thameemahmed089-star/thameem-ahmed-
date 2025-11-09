@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Tree Viewer</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #cce5ff, #f9f9f9);
+    color: #222;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    color: #003366;
+  }
+  input, button {
+    padding: 10px;
+    margin: 10px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #888;
+  }
+  button {
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  .members {
+    margin-top: 20px;
+    text-align: left;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #ccc;
+  }
+  pre {
+    text-align: left;
+    white-space: pre-wrap;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+  <h1>🌳 Family Tree Viewer</h1>
+  <p>Type the Head Name and Click “Show Family”</p>
+  <input type="text" id="headName" placeholder="Enter Head Name (e.g., AYSHA)">
+  <button onclick="showFamily()">Show Family</button>
+
+  <div class="members" id="members"></div>
+
+<script>
+const families = {
+"AYSHA": `
+1. AYSHA 1
+2. ABDUL KHADER 1H
+3. NASEEMA 1D1
+4. MOIDEEN 1D1H
+5. MUSHEER 1D1S1
+6. JUMAILA 1D1S1W
+7. MUFEEDA 1D1D1
+8. NADIRA 1D2
+9. HAMEED 1D2H
+10. MUBASHIR 1D2S1
+11. MUSHRIFA 1D2D2
+12. NOORUL AMEEN 1S1
+13. JAMEELATH SAHIDA 1S1W
+14. NASHITH 1S1S1
+15. NASHA 1S1D1
+16. NIBA 1S1D2
+17. NUVAIRA 1D3
+18. ABDUL KADER 1D3H
+19. ABDUL GHANI 1D3S1
+20. GHALIB 1D3S2
+21. GHAZWAN 1D3S3
+22. HAJARA 1D3D1
+23. NOUFAL 1S2
+24. HABEEBA 1S2W
+25. HIBA 1S2D1
+26. HADI 1S2S1
+`,
+
+"JAMAL": `
+27. JAMAL 2
+28. SAFIYA 2W
+29. JABIR 2S1
+30. SHAHSIL 2S1W
+31. JAIZAL 2S1S1
+32. JAZIM 2S1S2
+33. JABEENA 2D1
+34. KHALEEL 2D1H
+35. JAZLAN 2D1S1
+36. JAZAH 2D1D1
+37. JILWAH 2D1D2
+38. JOUHAR 2S2
+39. SHABEEBA 2S2W
+40. IMAZ 2S2S1
+41. JAREER 2S3
+42. THASLEEMA 2S3W
+`,
+
+"SAIFUDHEEN": `
+43. SAIFUDHEEN 3 
+44. SUBAIDA 3W
+45. SHIBLI 3S1
+46. SEJI 3S1W
+47. NILWA 3S1D1
+48. NUNA 3S1D2
+49. SHAMIL 3S2
+50. HAFIZA 3S2W
+51. HAYA 3S2D1
+52. HYZIN 3S2S1
+53. HARZAN 3S2S2
+54. HYRA 3S2D2
+55. SHAMVEEL 3S3
+56. RAZANA 3S3W
+57. ESHMA 3S3D1
+58. ELWAN 3S3S1
+59. SHAMA 3D1
+60. NAJEEB 3D1H
+61. NEHZAN 3DS1
+62. NYHA 3DD1
+63. SHOUMAL 3S4
+64. SHIRI 3S4W
+65. SHARU 3S5
+`,
+
+"BEEFATHIMA": `
+66. BEEFATHIMA 4
+67. JAMALUDHEEN 4H
+68. FOUSIYA 4D1
+69. SHAFI 4D1H
+70. AFTHAB 4D1S1
+71. JAMALRASHID 4D1S2
+72. ANSHAD 4D1S3
+73. NADA FATHIMA 4D1D1
+74. SHIHABUDHEEN MJ 4S1
+75. FOUZIYA H 4S1W
+76. SHAWAF 4S1S1
+77. SHAZA FATHIMA 4S1D1
+78. SHANIFA 4S1D2
+79. ABDUL SHUKOOR MJ 4S2
+80. AYSHATH RAMSEENA 4S2W
+81. RIZA FATHIMA 4S2D1
+82. RIHAN 4S2S1
+83. RUVAA KADEEJA 4S2D2
+84. ZAINABATH SAJIDA 4D2
+85. MANSOOR 4D2H
+86. MIZNA C M 4D2D1
+87. MAFAZ C M 4D2S1
+88. MARZIYA 4D2D2
+`,
+
+"ZAINABI": `
+89. ZAINABI 5
+90. C MOHAMMED 5H
+91. SAMEERA 5D1
+92. BADRUDEEN 5D1H
+93. SARDARA BAHJATH 5D1D1
+94. JAZEEM 5D1D1H
+95. AYSHA INAAYA 5D1D1D1
+96. MOHAMMED IMAD 5D1D1S1
+97. ABBAS SILHAN 5D1S1
+98. MOHAMMED SINAN 5D1S2
+99. FATHIMATH SANA 5D1D2
+100. SALEEM.C 5S1
+101. SHAHINA SALEEM 5S1W
+102. SHANZA ZAINAB 5S1D1
+103. SHIMAZ THAHIRA 5S1D2
+104. SHIHAB .C 5S2
+105. NABEELA SHIHAB 5S2W
+106. FATHIMA NUZHA 5S2D1
+107. MOHAMMED NUZAIM 5S2S1
+108. NUMA ZAINAB 5S2D2
+109. SHAMSEER.C 5S3
+110. SHAHINA SHAMSEER 5S3W
+111. MOHAMMED SHADIN 5S3S1
+112. SAFWAN .C 5S4
+113. HUSNA SAFWAN 5S4W
+114. MARIYAM 5S4D1
+115. NABHAN 5S4S1
+116. SHAMEEM .C 5S5
+117. FAIROOZA SHAMEEM 5S5W
+118. MOHAMMED RAYYAN 5S5S1
+119. AHAMED RAFFAN 5S5S2
+`,
+
+"ISMAIL": `
+120. ISMAIL 6
+121. FAIZAH 6W
+`,
+
+"SOUDA": `
+122. SOUDA 7
+123. MAHIN 7H
+124. BATHOOL 7D1
+125. ASHRAF 7D1H
+126. ASHEERA 7D1D1
+127. ADILA 7D1D2
+128. BASHARA 7D2
+129. FINOS 7D2H
+130. NEZHA 7D2D1
+131. NYRA 7D2D2
+`,
+
+"SABIRA": `
+132. SABIRA 8
+133. UMMER 8H
+134. IRFAN 8S1
+135. FATHIMA 8S1W
+136. ADNAN 8S1S1
+137. AMEENA 8S1D1
+138. IMRAN 8S2
+139. JASEERA 8S2W
+140. RAYAN 8S2S1
+141. RIZA 8S2D1
+142. RIMSHA 8S2D2
+143. IJLAN 8S3
+144. AFEEFA 8S3W
+145. AIZAN 8S3S1
+146. IFRATH 8D1
+147. RABEEB 8D1H
+148. REEM 8D1D1
+149. RAZAN 8D1S1
+150. ISHWA 8D2
+`,
+
+"HASSAN": `
+151. HASSAN 9
+152. FASEELA 9W
+153. HANANA 9D1
+154. ARIF 9D1H
+155. HAZEL 9D1D1
+156. HASHIR 9S1
+157. HAFIZ 9S2
+158. HAZIM 9S3
+`,
+
+"MUSTHAFA": `
+159. MUSTHAFA 10
+160. NAUSHANA 10W
+161. MAZIN 10S1
+162. MIZA 10D1
+163. MINHA 10D2
+164. MIHAL 10S2
+`,
+
+"JASEELA": `
+165. JASEELA 11
+166. MUSTAQ 11H
+167. MUNAWAR 11S1
+168. MISBAH 11SW
+169. HAWWA 11SD1
+170. DUA 11SD2
+171. MUSFIRA 11D1
+172. MUJEEB 11DH
+173. ALEEZA 11DD
+174. MUHAJIR 11S2
+175. MUJEERA 11D2
+`,
+
+"ANEESA": `
+176. ANEESA 12
+177. ASHRAF 12H
+178. THAHSEEM 12S1
+179. THAHANIYA 12D1
+180. THAMEEM 12S2
+`
+};
+
+function showFamily() {
+  const name = document.getElementById("headName").value.trim().toUpperCase();
+  const resultDiv = document.getElementById("members");
+  if (families[name]) {
+    resultDiv.innerHTML = "<h2>" + name + " Family Members</h2><pre>" + families[name] + "</pre>";
+  } else {
+    resultDiv.innerHTML = "<p style='color:red;'>Family not found. Please type a correct head name (e.g., AYSHA, JAMAL, etc.)</p>";
+  }
+}
+</script>
+</body>
+</html>
